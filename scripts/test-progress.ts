@@ -119,12 +119,14 @@ test("the weakness ranking can be scoped to a region and limited", () => {
 
 test("run outcomes are read correctly from both engine shapes", () => {
   const targetQueueRun = buildRunOutcome({
-    quizCountryIds: ["BRA", "PER", "CHL"],
+    quizCountryIds: ["BRA", "PER", "CHL", "ARG"],
     countryResults: {
       BRA: { status: "correct" },
       PER: { status: "assisted" },
     },
     guessedCountryIds: [],
+    // CHL was answered wrongly before the run ended; ARG was never asked.
+    incorrectAttempts: { CHL: 1 },
     isTargetQueueMode: true,
   });
 
@@ -133,16 +135,16 @@ test("run outcomes are read correctly from both engine shapes", () => {
     [
       { iso: "BRA", status: "correct" },
       { iso: "PER", status: "assisted" },
-      // Never reached before the run ended, so it counts as missed.
       { iso: "CHL", status: "missed" },
     ],
-    "target-queue results should carry through, unreached countries missed",
+    "attempted countries are recorded, never-asked ones are left out",
   );
 
   const typeRun = buildRunOutcome({
     quizCountryIds: ["BRA", "PER", "CHL"],
     countryResults: {},
     guessedCountryIds: ["BRA", "CHL"],
+    incorrectAttempts: {},
     isTargetQueueMode: false,
   });
 

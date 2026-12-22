@@ -138,5 +138,45 @@ export const findCountryMatch = (
   return null;
 };
 
+/**
+ * Decides what to do with a match while the player is still typing. A name that
+ * is also the start of another country's name ("Niger", "Uk", "Mongo") must not
+ * be taken straight away, or the longer one can never be typed through.
+ *
+ * - "now": nothing longer begins this way.
+ * - "pause": an exact name or alias, so take it once the typing stops.
+ * - "enter": only a typo-tolerant guess, so wait to be asked.
+ */
+export const matchWhileTyping = (
+  input: string,
+  remaining: Country[],
+  allCountries: Country[],
+): (CountryMatch & { accept: "now" | "pause" | "enter" }) | null => {
+  const match = findCountryMatch(input, remaining);
+
+  if (!match) {
+    return null;
+  }
+
+  const typed = normalizeCountryText(input);
+  const isFuzzy = match.matchedBy === "fuzzy";
+  // A typo guess is checked against every country, including ones already
+  // guessed or outside this quiz: retyping one must not award its neighbour.
+  const couldBeLonger = (isFuzzy ? allCountries : remaining).some(
+    (country) =>
+      country.iso_a3 !== match.country.iso_a3 &&
+      candidateNamesFor(country).some((name) => {
+        const candidate = normalizeCountryText(name);
+
+        return candidate !== typed && candidate.startsWith(typed);
+      }),
+  );
+
+  return {
+    ...match,
+    accept: !couldBeLonger ? "now" : isFuzzy ? "enter" : "pause",
+  };
+};
+
 export const createCountryMatcher = (countries: Country[]) => (input: string) =>
   findCountryMatch(input, countries)?.country ?? null;

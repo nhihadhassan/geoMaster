@@ -4,8 +4,15 @@ import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { countries as allCountries, type Country } from "@/data/countries";
 import { useGameStore, type IdentifyGuessResult } from "@/store/gameStore";
-import { findCountryMatch, normalizeCountryText } from "@/utils/countryMatcher";
+import {
+  findCountryMatch,
+  matchWhileTyping,
+  normalizeCountryText,
+} from "@/utils/countryMatcher";
 import { useLateQuizHint } from "@/hooks/useLateQuizHint";
+
+/** How long typing must stop before a name that could run longer is taken. */
+const AMBIGUOUS_NAME_DELAY_MS = 1200;
 
 type TypeToFillInputProps = {
   onCountryMatched: (
@@ -47,6 +54,14 @@ export function TypeToFillInput({
   const [localHint, setLocalHint] = useState<string | null>(null);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   const feedbackTimeoutRef = useRef<number | null>(null);
+  const pendingMatchRef = useRef<number | null>(null);
+  const cancelPendingMatch = useCallback(() => {
+    if (pendingMatchRef.current !== null) {
+      window.clearTimeout(pendingMatchRef.current);
+      pendingMatchRef.current = null;
+    }
+  }, []);
+  useEffect(() => cancelPendingMatch, [cancelPendingMatch]);
   const lateHint = useLateQuizHint();
   const feedbackControls = useAnimationControls();
   const prefersReducedMotion = useReducedMotion();
@@ -188,11 +203,25 @@ export function TypeToFillInput({
     onCountryMatched(country, outcome);
   };
 
+  const submitTypedMatch = (
+    value: string,
+    match: NonNullable<ReturnType<typeof findCountryMatch>>,
+  ) => {
+    const accepted = submitTypeGuess(match.country) === "accepted";
+
+    recordMatchDebug(value, match, accepted);
+
+    if (accepted) {
+      acceptMatch(match.country);
+    }
+  };
+
   const handleChange = (value: string) => {
     if (inputDisabled) {
       return;
     }
 
+    cancelPendingMatch();
     setCurrentInput(value);
     setFeedbackMessage(null);
 
@@ -200,19 +229,22 @@ export function TypeToFillInput({
       return;
     }
 
-    const match = findCountryMatch(value, availableCountries);
+    const match = matchWhileTyping(value, availableCountries, allCountries);
 
-    if (!match) {
-      recordMatchDebug(value, null, false);
+    if (!match || match.accept === "enter") {
+      recordMatchDebug(value, match, false);
       return;
     }
 
-    if (submitTypeGuess(match.country) === "accepted") {
-      recordMatchDebug(value, match, true);
-      acceptMatch(match.country);
-    } else {
-      recordMatchDebug(value, match, false);
+    if (match.accept === "pause") {
+      pendingMatchRef.current = window.setTimeout(() => {
+        pendingMatchRef.current = null;
+        submitTypedMatch(value, match);
+      }, AMBIGUOUS_NAME_DELAY_MS);
+      return;
     }
+
+    submitTypedMatch(value, match);
   };
 
   const handleSubmit = () => {
@@ -222,6 +254,19 @@ export function TypeToFillInput({
 
     if (selectedMode === "type-to-fill" && !currentInput.trim()) {
       return;
+    }
+
+    cancelPendingMatch();
+
+    // Enter takes whatever is still waiting, including a name held back while
+    // typing because a longer one starts the same way.
+    if (selectedMode === "type-to-fill") {
+      const pending = findCountryMatch(currentInput, availableCountries);
+
+      if (pending) {
+        submitTypedMatch(currentInput, pending);
+        return;
+      }
     }
 
     const match = findCountryMatch(currentInput, quizCountries);
