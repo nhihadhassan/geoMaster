@@ -1,7 +1,17 @@
 # GeoMaster audit, December 22, 2026
 
-Audited at commit `38364ef`. Findings 1 and 2 were fixed in the pull request that adds this file;
-the text describes the audited commit.
+Audited at commit `38364ef`. The text describes that commit; **Status** says what happened since.
+
+## Status
+
+- **Findings 1 and 2:** fixed and merged in pull request 32.
+- **Findings 3 to 7:** fixed in a follow-up change.
+- **Security:** a test workflow, response headers and dependency updates were added. Requiring the
+  check on `main` and restricting the Mapbox token are dashboard settings and are still to do. The
+  workflow does not run the Playwright tests, which need a Mapbox token.
+- **Maintenance:** `fuse.js` and the Supabase variables were removed. Splitting `MapContainer.tsx`,
+  merging the three submit functions and upgrading `mapbox-gl` were not done.
+- **Product:** unchanged. Israel's exclusion and the iPhone and VoiceOver pass need the owner.
 
 ## Health check
 

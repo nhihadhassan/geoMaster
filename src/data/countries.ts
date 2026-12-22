@@ -27,6 +27,8 @@ export type CountryEducation = {
     alt: string;
     credit?: string;
     sourceUrl?: string;
+    license?: string;
+    licenseUrl?: string;
   };
 };
 

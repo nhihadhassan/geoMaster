@@ -66,6 +66,14 @@ export function TypeToFillInput({
   const feedbackControls = useAnimationControls();
   const prefersReducedMotion = useReducedMotion();
   const inputDisabled = gameStatus !== "running";
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Desktop only: on touch screens focusing would open the keyboard over the
+  // map before the player has looked at it.
+  useEffect(() => {
+    if (!inputDisabled && window.matchMedia("(pointer: fine)").matches) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, [inputDisabled, selectedMode]);
   const showFeedback = useCallback((message: string) => {
     setFeedbackMessage(message);
     if (feedbackTimeoutRef.current !== null) {
@@ -261,7 +269,11 @@ export function TypeToFillInput({
     // Enter takes whatever is still waiting, including a name held back while
     // typing because a longer one starts the same way.
     if (selectedMode === "type-to-fill") {
-      const pending = findCountryMatch(currentInput, availableCountries);
+      const pending = findCountryMatch(
+        currentInput,
+        availableCountries,
+        allCountries,
+      );
 
       if (pending) {
         submitTypedMatch(currentInput, pending);
@@ -269,7 +281,11 @@ export function TypeToFillInput({
       }
     }
 
-    const match = findCountryMatch(currentInput, quizCountries);
+    const match = findCountryMatch(
+      currentInput,
+      quizCountries,
+      allCountries,
+    );
     const globalMatch = findCountryMatch(currentInput, allCountries);
 
     if (
@@ -343,6 +359,7 @@ export function TypeToFillInput({
       </label>
       <div className="atlas-answer-row">
       <input
+        ref={inputRef}
         id="country-guess"
         value={currentInput}
         onChange={(event) => handleChange(event.target.value)}

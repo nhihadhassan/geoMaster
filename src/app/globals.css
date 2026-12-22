@@ -154,6 +154,7 @@ input {
 .atlas-country-story figure { margin-top: 14px; overflow: hidden; border-radius: 12px; }
 .atlas-country-story img { width: 100%; max-height: 200px; object-fit: cover; }
 .atlas-country-story figcaption, .atlas-profile-source { color: #a5bec2; font-size: .6875rem; line-height: 1.5; margin-top: 10px; }
+.atlas-country-story figcaption { padding: 0 8px 4px; }
 .atlas-country-story h4 { margin-top: 16px; font-size: .9375rem; font-weight: 600; }
 .atlas-result-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .atlas-results .atlas-country-profile { padding-bottom: 16px; }

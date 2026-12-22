@@ -13,6 +13,18 @@ const {
   TARGET_BREATH_PERIOD_MS,
 } = await import("../src/components/map/mapMotion.ts");
 
+const { resolveClickedCountry } = await import("../src/utils/clickedCountry.ts");
+
+test("a guide circle counts for its country without stealing its neighbour", () => {
+  const tap = (targetIso: string, landIso: string | null, circleIsos: string[]) =>
+    resolveClickedCountry({ targetIso, landIso, circleIsos });
+
+  assertEqual(tap("VAT", "ITA", ["VAT"]), "VAT", "asked for the small country");
+  assertEqual(tap("ITA", "ITA", ["VAT"]), "ITA", "asked for the land around it");
+  assertEqual(tap("FRA", null, ["MLT"]), "MLT", "a circle over open water");
+  assertEqual(tap("FRA", null, []), null, "open water");
+});
+
 const FRAME_MS = 1000 / 60;
 
 const maxStepPerFrame = (periodMs: number) => {

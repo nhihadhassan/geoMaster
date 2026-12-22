@@ -82,6 +82,9 @@ const canUseFuzzyMatch = (input: string, candidate: string) => {
 export const findCountryMatch = (
   input: string,
   countries: Country[],
+  // Every real country, so that one outside `countries` is never read as a typo
+  // for one inside it ("Iceland" in a set that only has Ireland).
+  everyCountry: Country[] = countries,
 ): CountryMatch | null => {
   const query = input.trim();
 
@@ -103,6 +106,16 @@ export const findCountryMatch = (
     ) {
       return { country, matchedBy: "alias" };
     }
+  }
+
+  const namesAnotherCountry = everyCountry.some((country) =>
+    candidateNamesFor(country).some(
+      (name) => normalizeCountryText(name) === normalizedQuery,
+    ),
+  );
+
+  if (namesAnotherCountry) {
+    return null;
   }
 
   const fuzzyMatches = countries.flatMap((country) =>
@@ -152,7 +165,7 @@ export const matchWhileTyping = (
   remaining: Country[],
   allCountries: Country[],
 ): (CountryMatch & { accept: "now" | "pause" | "enter" }) | null => {
-  const match = findCountryMatch(input, remaining);
+  const match = findCountryMatch(input, remaining, allCountries);
 
   if (!match) {
     return null;

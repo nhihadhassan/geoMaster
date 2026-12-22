@@ -59,6 +59,14 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
+// A real country outside the quiz is not a typo for one inside it.
+const onlyIreland = countries.filter((country) => country.iso_a3 === "IRL");
+
+if (findCountryMatch("Iceland", onlyIreland, countries)) {
+  console.error("Iceland was read as a typo for Ireland");
+  process.exit(1);
+}
+
 // Typing any country's name out in full must never take a different country
 // before the player finishes it, unless they stop or press Enter.
 const stolen = countries.flatMap((country) =>
