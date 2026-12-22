@@ -11,26 +11,33 @@ import {
 /**
  * Writes one mastery record per finished run.
  *
- * The two engine shapes report results differently: target-queue modes fill
- * `countryResults`, while type-to-fill only tracks `guessedCountryIds`, so an
- * unguessed country at the end of a type run counts as missed.
+ * The two engine shapes report results differently. Target-queue modes ask one
+ * country at a time, so only countries the player answered or got wrong are
+ * recorded: a run that ends early says nothing about the ones never asked.
+ * Type-to-fill asks for every country at once and only tracks
+ * `guessedCountryIds`, so an unguessed country counts as missed.
  */
 export const buildRunOutcome = ({
   quizCountryIds,
   countryResults,
   guessedCountryIds,
+  incorrectAttempts,
   isTargetQueueMode,
 }: {
   quizCountryIds: string[];
   countryResults: Record<string, { status: QuizOutcomeEntry["status"] }>;
   guessedCountryIds: string[];
+  incorrectAttempts: Record<string, number>;
   isTargetQueueMode: boolean;
 }): QuizOutcomeEntry[] => {
   if (isTargetQueueMode) {
-    return quizCountryIds.map((iso) => ({
-      iso,
-      status: countryResults[iso]?.status ?? "missed",
-    }));
+    return quizCountryIds.flatMap((iso): QuizOutcomeEntry[] => {
+      const status =
+        countryResults[iso]?.status ??
+        (incorrectAttempts[iso] ? "missed" : null);
+
+      return status ? [{ iso, status }] : [];
+    });
   }
 
   const guessed = new Set(guessedCountryIds);
@@ -91,6 +98,7 @@ export function useRecordQuizProgress() {
       quizCountryIds: state.quizCountries.map((country) => country.iso_a3),
       countryResults: state.countryResults,
       guessedCountryIds: state.guessedCountryIds,
+      incorrectAttempts: state.incorrectAttempts,
       isTargetQueueMode,
     });
 
