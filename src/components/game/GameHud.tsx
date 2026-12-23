@@ -25,11 +25,14 @@ function GeoMasterBrand({
   onOpenLanding,
   compact = false,
   iconOnly = false,
+  showMode = true,
 }: {
   onOpenLanding: () => void;
   compact?: boolean;
   /** Mid-quiz the wordmark is dead weight; the icon still opens the intro. */
   iconOnly?: boolean;
+  /** "Explore" is only true while exploring, not during a quiz. */
+  showMode?: boolean;
 }) {
   return (
     <button
@@ -74,7 +77,7 @@ function GeoMasterBrand({
         >
           GeoMaster
         </span>
-        {!compact ? (
+        {!compact && showMode ? (
           <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-cyan-50/58">
             Explore
           </span>
@@ -253,7 +256,7 @@ export function GameHud({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className="absolute left-1/2 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex min-h-14 w-[min(26rem,calc(100vw-1rem))] -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-white/12 bg-zinc-950/54 px-2.5 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:hidden"
+          className="absolute left-1/2 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex min-h-14 w-[min(26rem,calc(100vw-1rem))] -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-white/12 bg-[#132a30]/94 px-2.5 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:hidden"
         >
           <GeoMasterBrand onOpenLanding={onOpenLanding} compact />
           {exploreSearchCompact}
@@ -275,12 +278,12 @@ export function GameHud({
           data-testid="mobile-quiz-hud"
           className="atlas-mobile-hud pointer-events-none absolute inset-x-3 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex items-center justify-between text-white sm:hidden"
         >
-          <span className="rounded-full border border-white/12 bg-zinc-950/58 px-3 py-2 text-sm font-semibold tabular-nums text-white/86 shadow-lg shadow-black/24 backdrop-blur-xl">
+          <span className="rounded-full border border-white/12 bg-[#132a30]/94 px-3 py-2 text-sm font-semibold tabular-nums text-white/86 shadow-lg shadow-black/24 backdrop-blur-xl">
             {progressCount}/{total}
           </span>
           <div className="pointer-events-auto flex items-center gap-2">
             {showTimer ? (
-              <span className="rounded-full border border-white/12 bg-zinc-950/58 px-3 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl">
+              <span className="rounded-full border border-white/12 bg-[#132a30]/94 px-3 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl">
                 <p className="font-mono text-sm font-semibold tabular-nums">
                   {formatTime(remainingSeconds)}
                 </p>
@@ -300,7 +303,7 @@ export function GameHud({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className="absolute left-2 right-2 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex min-h-14 items-center justify-between gap-2 overflow-hidden rounded-2xl border border-white/12 bg-zinc-950/58 px-2.5 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:hidden"
+          className="absolute left-2 right-2 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex min-h-14 items-center justify-between gap-2 overflow-hidden rounded-2xl border border-white/12 bg-[#132a30]/94 px-2.5 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:hidden"
         >
           <AnimatePresence>
             {feedbackTone && lastFeedbackEvent && !prefersReducedMotion ? (
@@ -344,7 +347,7 @@ export function GameHud({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className="absolute left-1/2 top-4 z-20 hidden min-h-[3.25rem] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/12 bg-zinc-950/48 px-2.5 py-2 text-white shadow-lg shadow-black/22 backdrop-blur-xl sm:flex"
+          className="absolute left-1/2 top-4 z-20 hidden min-h-[3.25rem] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/12 bg-[#132a30]/94 px-2.5 py-2 text-white shadow-lg shadow-black/22 backdrop-blur-xl sm:flex"
         >
           <GeoMasterBrand onOpenLanding={onOpenLanding} />
           {exploreSearch}
@@ -361,7 +364,7 @@ export function GameHud({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className="absolute left-1/2 top-4 z-20 hidden min-h-[3.25rem] w-[min(58rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl border border-white/12 bg-zinc-950/50 px-3 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:grid"
+          className="absolute left-1/2 top-4 z-20 hidden min-h-[3.25rem] w-[min(58rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-2xl border border-white/12 bg-[#132a30]/94 px-3 py-2 text-white shadow-lg shadow-black/24 backdrop-blur-xl sm:grid"
         >
           <AnimatePresence>
             {feedbackTone && lastFeedbackEvent && !prefersReducedMotion ? (
@@ -397,7 +400,7 @@ export function GameHud({
           </div>
 
           <div className="flex justify-center">
-            <GeoMasterBrand onOpenLanding={onOpenLanding} />
+            <GeoMasterBrand onOpenLanding={onOpenLanding} showMode={false} />
           </div>
 
           <div className="flex min-w-0 shrink-0 items-center justify-end gap-2">

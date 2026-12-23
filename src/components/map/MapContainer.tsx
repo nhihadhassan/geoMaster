@@ -137,6 +137,7 @@ import {
   getMapDebugSnapshot,
   getPulseReason,
   hideMapLabelsAndRoads,
+  tintBaseMap,
   setCountryFeatureState,
   setLearningLayerVisibility,
 } from "@/components/map/mapLayers";
@@ -1865,6 +1866,7 @@ export function MapContainer() {
         mapHasLoaded = true;
         setMapError(null);
         hideMapLabelsAndRoads(createdMap);
+        tintBaseMap(createdMap);
         addTerrainAndFog(createdMap, {
           terrainEnabled: !initialMapPerformanceModeRef.current,
         });
@@ -2790,7 +2792,7 @@ export function MapContainer() {
         aria-hidden={!atlasLoading}
       >
         <p className="rounded-full border border-white/12 bg-white/8 px-5 py-3 text-sm font-medium text-white/70">
-          Initializing terrain engine...
+          Loading map…
         </p>
       </motion.div>
 

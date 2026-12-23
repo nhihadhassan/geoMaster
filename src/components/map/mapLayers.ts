@@ -98,6 +98,21 @@ export const hideMapLabelsAndRoads = (map: Map) => {
   });
 };
 
+/** Cooler sea and paler land than the stock style, so coastlines stand out. */
+export const tintBaseMap = (map: Map) => {
+  map.getStyle().layers?.forEach(({ id, type }) => {
+    try {
+      if (id === "land" && type === "background") {
+        map.setPaintProperty(id, "background-color", "#eef2f1");
+      } else if (id === "water" && type === "fill") {
+        map.setPaintProperty(id, "fill-color", "#a9c8d2");
+      }
+    } catch {
+      // Colour is visual polish. The base map should still work without it.
+    }
+  });
+};
+
 export const addTerrainAndFog = (
   map: Map,
   { terrainEnabled = true }: { terrainEnabled?: boolean } = {},
@@ -118,10 +133,11 @@ export const addTerrainAndFog = (
 
     map.setFog({
       color: "rgb(241, 245, 249)",
-      "high-color": "rgb(186, 230, 253)",
+      "high-color": "rgb(64, 150, 190)",
       "horizon-blend": 0.08,
-      "space-color": "rgb(226, 232, 240)",
-      "star-intensity": 0,
+      // The home page's night sky, so opening the map does not flash pale.
+      "space-color": "rgb(7, 19, 27)",
+      "star-intensity": 0.12,
     });
   } catch {
     // Terrain is visual polish. The base map and game loop should still work.

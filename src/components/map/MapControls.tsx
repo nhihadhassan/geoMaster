@@ -9,7 +9,7 @@ type MapControlsProps = {
 };
 
 const controlClass =
-  "grid size-11 place-items-center rounded-full border border-white/12 bg-zinc-950/58 text-white/72 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/72 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200/70";
+  "grid size-11 place-items-center rounded-full border border-white/12 bg-[#132a30]/94 text-white/90 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-[#1d3c43] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200/70";
 
 // Deliberately not Mapbox's NavigationControl: this keeps the atlas glass
 // language, the 44px touch targets, and the safe-area offsets the rest of the
