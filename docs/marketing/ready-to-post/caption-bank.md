@@ -4,7 +4,7 @@ Ready-to-use Instagram captions, CTAs, and hashtags.
 
 ## 10 Instagram Captions
 
-1. `GeoMaster is live. Name countries, guess capitals, tap the map, and learn the stories behind every place. Play free: geo-master-livid.vercel.app`
+1. `GeoMaster is live. Name countries, guess capitals, tap the map, and learn the stories behind every place. Play free: geomaster.nhihadhassan.ca`
 
 2. `Think you know the world? Start with one region, fill the map, then work your way up to the Whole World quiz.`
 
@@ -35,7 +35,7 @@ Ready-to-use Instagram captions, CTAs, and hashtags.
 7. `Guess the country`
 8. `Try Capital Challenge`
 9. `Work up to Whole World`
-10. `Play now: geo-master-livid.vercel.app`
+10. `Play now: geomaster.nhihadhassan.ca`
 
 ## 20 Hashtags
 
@@ -64,7 +64,7 @@ Ready-to-use Instagram captions, CTAs, and hashtags.
 
 ### Launch Story
 
-Caption: `GeoMaster is live. Name countries, guess capitals, tap the map, and learn the stories behind every place. Play free: geo-master-livid.vercel.app`
+Caption: `GeoMaster is live. Name countries, guess capitals, tap the map, and learn the stories behind every place. Play free: geomaster.nhihadhassan.ca`
 
 CTA: `Play free`
 

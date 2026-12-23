@@ -4,7 +4,7 @@ A premium, map-first **geography learning game** built with Next.js and Mapbox G
 country, get it fuzzy-matched, see it fill on the map, and learn something about it — wrapped
 in an "atlas HUD" interface with quiz feedback, hints, and end-of-round stats.
 
-**Live demo:** https://geo-master-livid.vercel.app
+**Live demo:** https://geomaster.nhihadhassan.ca
 
 ---
 

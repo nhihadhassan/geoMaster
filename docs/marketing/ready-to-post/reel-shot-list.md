@@ -67,7 +67,7 @@ Ready-to-capture plan for a 15 second vertical demo reel.
 - Capture length: static design, no screen recording required.
 - Visual: blue globe icon, GeoMaster wordmark, screenshot strip.
 - On-screen caption: `Play GeoMaster free.`
-- URL: `geo-master-livid.vercel.app`
+- URL: `geomaster.nhihadhassan.ca`
 - Edit note: hold for at least 2 seconds so the URL is readable.
 
 ## Final Timeline
@@ -95,7 +95,7 @@ Ready-to-capture plan for a 15 second vertical demo reel.
 Play GeoMaster free.
 
 **URL**
-geo-master-livid.vercel.app
+geomaster.nhihadhassan.ca
 
 **Caption CTA**
 Start with one region. Work up to the whole world.

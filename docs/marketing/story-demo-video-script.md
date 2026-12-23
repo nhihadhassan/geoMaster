@@ -9,7 +9,7 @@ Phase 1 short demo reel for Instagram Stories, Reels, and vertical launch posts.
 - Source footage: screen recording from the live site or local app.
 - Music/sound: optional subtle click/chime bed. No busy background music if the screen recording already has quiz feedback sounds.
 - Editing style: crisp cuts, gentle zooms, no spinning text, no comic effects.
-- CTA URL: `geo-master-livid.vercel.app`.
+- CTA URL: `geomaster.nhihadhassan.ca`.
 
 ## Recommended 15 Second Storyboard
 
@@ -20,7 +20,7 @@ Phase 1 short demo reel for Instagram Stories, Reels, and vertical launch posts.
 | 0:04-0:07 | Type `Brazil` or `United States`, map fills green. | `Type. Guess. Fill the map.` | `Name countries and watch the map respond.` |
 | 0:07-0:09 | Show Identify or Map Click prompt. | `Or play by shape and location.` | `Switch to shapes, map clicks, or capitals.` |
 | 0:09-0:12 | Country success card or education card appears. | `Then learn the story behind it.` | `Open country facts, capitals, languages, and stories.` |
-| 0:12-0:15 | End card with blue globe icon, app screenshot strip, URL. | `Play GeoMaster free.` | `Play free at geo-master-livid.vercel.app.` |
+| 0:12-0:15 | End card with blue globe icon, app screenshot strip, URL. | `Play GeoMaster free.` | `Play free at geomaster.nhihadhassan.ca.` |
 
 ## Shot List
 
@@ -64,7 +64,7 @@ Phase 1 short demo reel for Instagram Stories, Reels, and vertical launch posts.
 - Capture: static branded card, no app interaction needed.
 - Camera/edit: hold 2 to 3 seconds.
 - Text: `Play GeoMaster free.`
-- Subtext: `geo-master-livid.vercel.app`
+- Subtext: `geomaster.nhihadhassan.ca`
 - Notes: include blue globe icon and one screenshot strip.
 
 ## Alternate 12 Second Cut
@@ -75,7 +75,7 @@ Phase 1 short demo reel for Instagram Stories, Reels, and vertical launch posts.
 | 0:02-0:05 | Type answer, country turns green | `Name it. Fill it.` |
 | 0:05-0:07 | Capital prompt | `Guess from capitals.` |
 | 0:07-0:09 | Learning card | `Learn the story.` |
-| 0:09-0:12 | End card | `Play free: geo-master-livid.vercel.app` |
+| 0:09-0:12 | End card | `Play free: geomaster.nhihadhassan.ca` |
 
 ## Alternate 18 Second Cut
 
@@ -96,7 +96,7 @@ Use the 15 second version, then add:
 
 ### Clean Product Voiceover
 
-`GeoMaster is a map-first geography game. Choose a region, name countries, guess capitals, tap the map, and explore the stories behind every place. Play free at geo-master-livid.vercel.app.`
+`GeoMaster is a map-first geography game. Choose a region, name countries, guess capitals, tap the map, and explore the stories behind every place. Play free at geomaster.nhihadhassan.ca.`
 
 ### Challenge Voiceover
 
@@ -108,7 +108,7 @@ Use the 15 second version, then add:
 
 ## Design Tool Prompt
 
-`Create a 15 second 9:16 Instagram reel storyboard for GeoMaster, a premium map-first geography web app. Use dark atlas visuals, the blue globe icon, real app screenshot placeholders, crisp screen recording beats, and sparse white/cyan text. Show: idle globe, choose quiz, type a country, country turns green, mode variety, country facts card, final CTA "Play GeoMaster free" and "geo-master-livid.vercel.app". Keep motion restrained and premium, not childish.`
+`Create a 15 second 9:16 Instagram reel storyboard for GeoMaster, a premium map-first geography web app. Use dark atlas visuals, the blue globe icon, real app screenshot placeholders, crisp screen recording beats, and sparse white/cyan text. Show: idle globe, choose quiz, type a country, country turns green, mode variety, country facts card, final CTA "Play GeoMaster free" and "geomaster.nhihadhassan.ca". Keep motion restrained and premium, not childish.`
 
 ## Editing QA Checklist
 

@@ -17,7 +17,7 @@ Phase 1 tall marketing cards inspired by the provided travel-app reference.
 - Background: deep zinc or slate with faint map/globe texture.
 - Accent: cyan glow from the GeoMaster icon, emerald success line or filled-country highlight.
 - Brand mark: small blue globe icon near a corner or in a clean footer.
-- CTA footer: `Play free` plus `geo-master-livid.vercel.app`.
+- CTA footer: `Play free` plus `geomaster.nhihadhassan.ca`.
 - Type: large bold headline, short support line, small mode badge if helpful.
 
 ## Card 1: Learn The World Through The Map
@@ -32,7 +32,7 @@ Phase 1 tall marketing cards inspired by the provided travel-app reference.
   - Middle: tilted phone mockup, overlapping a faint globe crop.
   - Bottom: small GeoMaster icon, URL, and one cyan line.
 - Feed caption: `A geography app should feel like the world, not a worksheet. GeoMaster is live.`
-- Design prompt: `Design a premium vertical marketing card for GeoMaster. Use a dark atlas background, large headline "Learn the world through the map", tilted phone mockup with the GeoMaster globe HUD, blue globe icon glow, cyan accents, and a small CTA "Play free" with "geo-master-livid.vercel.app". Inspired by rounded app promo cards, but dark, refined, and map-first.`
+- Design prompt: `Design a premium vertical marketing card for GeoMaster. Use a dark atlas background, large headline "Learn the world through the map", tilted phone mockup with the GeoMaster globe HUD, blue globe icon glow, cyan accents, and a small CTA "Play free" with "geomaster.nhihadhassan.ca". Inspired by rounded app promo cards, but dark, refined, and map-first.`
 
 ## Card 2: Can You Name Every Country?
 
@@ -87,7 +87,7 @@ Phase 1 tall marketing cards inspired by the provided travel-app reference.
 
 ## 4-Card Carousel Caption
 
-`GeoMaster is a map-first geography game for learning countries, capitals, shapes, and stories. Start with a region. Work up to the whole world. Play free: geo-master-livid.vercel.app`
+`GeoMaster is a map-first geography game for learning countries, capitals, shapes, and stories. Start with a region. Work up to the whole world. Play free: geomaster.nhihadhassan.ca`
 
 ## Story Version Direction
 

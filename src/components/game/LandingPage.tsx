@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { MovedNotice } from "@/components/game/MovedNotice";
 import { emeraldCtaClass } from "@/components/game/QuizCta";
 
 import {
@@ -113,7 +114,8 @@ export function LandingPage({
         maxVisibleLabels={3}
       />
 
-      <div className="relative z-10 flex h-full min-h-dvh px-4 py-6 sm:px-6 sm:py-8">
+      {/* Scrolls only when the screen is too short for everything. */}
+      <div className="relative z-10 flex h-dvh overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col items-center text-center">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -125,6 +127,8 @@ export function LandingPage({
               GeoMaster
             </h1>
           </motion.div>
+
+          <MovedNotice />
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -187,7 +191,12 @@ export function LandingPage({
                   Explore Map
                 </button>
               </div>
-              <nav aria-label="Policies" className="flex text-sm text-cyan-50/80">
+              <nav aria-label="Progress and policies" className="flex text-sm text-cyan-50/80">
+                {/* Home-screen apps open here with no address bar, so this is
+                    their only way to paste a transfer code. */}
+                <Link href="/move-progress" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                  Move progress
+                </Link>
                 <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
                   Privacy
                 </Link>

@@ -168,3 +168,101 @@ test("the page is not indexed and fits a phone", async ({ page }) => {
     ),
   ).toBe(true);
 });
+
+const movedNotice = (page: Page) =>
+  page.getByRole("complementary", { name: "GeoMaster has moved" });
+
+test("the old address says it has moved, and the new one does not", async ({
+  page,
+  baseURL,
+}) => {
+  await serveBothAddresses(page, baseURL!);
+  await page.goto(OLD_SITE_URL);
+
+  // Nothing to bring yet, so it goes straight to the new address.
+  await expect(
+    movedNotice(page).getByRole("link", { name: "Go to the new address" }),
+  ).toHaveAttribute("href", NEW_SITE_URL);
+  // Search engines and shared links are pointed at the new address.
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    NEW_SITE_URL,
+  );
+
+  await store(page, saved);
+  await page.reload();
+  await movedNotice(page).getByRole("link", { name: "Move my progress" }).click();
+  await expect(page.getByText("3 countries played, 2 mastered")).toBeVisible();
+
+  await page.goto(NEW_SITE_URL);
+  await expect(page.getByRole("link", { name: "Move progress" })).toBeVisible();
+  await expect(movedNotice(page)).toHaveCount(0);
+});
+
+test("the notice never covers the title or the start buttons", async ({
+  page,
+  baseURL,
+}) => {
+  await serveBothAddresses(page, baseURL!);
+  await page.goto(OLD_SITE_URL);
+  await store(page, saved);
+
+  for (const [width, height] of [[320, 568], [375, 667], [667, 375], [844, 390], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    await page.reload();
+
+    const size = `${width}x${height}`;
+
+    // Entrance motion settles, then the notice sits clear of the title above
+    // and the buttons below, and every button is on screen.
+    await expect
+      .poll(async () => {
+        const [title, notice, daily, explore] = await Promise.all(
+          [
+            page.getByRole("heading", { name: "GeoMaster", exact: true }),
+            movedNotice(page),
+            page.getByRole("button", { name: /^Daily/ }),
+            page.getByRole("button", { name: "Explore Map" }),
+          ].map(async (item) => (await item.boundingBox())!),
+        );
+
+        return (
+          notice.y >= title.y + title.height &&
+          daily.y >= notice.y + notice.height &&
+          explore.y + explore.height <= height
+        );
+      }, { message: size })
+      .toBe(true);
+
+    // On the shortest screens the links below need a scroll, which must work.
+    const terms = page.getByRole("link", { name: "Terms" });
+
+    await terms.scrollIntoViewIfNeeded();
+    await expect(terms, size).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test("a home-screen app is told how to use the code", async ({
+  page,
+  baseURL,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "standalone", { value: true }),
+  );
+  await serveBothAddresses(page, baseURL!);
+  await page.goto(OLD_SITE_URL);
+  await store(page, saved);
+  await page.reload();
+
+  // A link would open the browser, which has separate storage.
+  await expect(movedNotice(page).getByRole("link")).toHaveCount(1);
+  await movedNotice(page).getByRole("link", { name: "Move my progress" }).click();
+  await expect(page.getByText("Open the new icon")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Move my progress" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Copy transfer code" })).toBeVisible();
+
+  // The new icon opens on the start screen, with no address bar.
+  await page.goto(NEW_SITE_URL);
+  await page.getByRole("link", { name: "Move progress" }).click();
+  await expect(page.getByLabel("Transfer code")).toBeVisible();
+});

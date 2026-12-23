@@ -245,6 +245,21 @@ const toEntries = (transfer: Transfer): Record<string, string> => ({
 export const readTransfer = (storage: Storage) =>
   toTransfer((key) => storage.getItem(key));
 
+/** Null when the browser blocks saved data. */
+export const readBrowserProgress = () => {
+  try {
+    return readTransfer(window.localStorage);
+  } catch {
+    return null;
+  }
+};
+
+// A home-screen app keeps its own storage, so a link opened from it would put
+// the progress in the browser instead of in the new app.
+export const isHomeScreenApp = () =>
+  window.matchMedia("(display-mode: standalone)").matches ||
+  (navigator as { standalone?: boolean }).standalone === true;
+
 /** Settings alone are not worth asking someone to move. */
 export const hasProgress = (transfer: Transfer) =>
   Boolean(transfer.progress || transfer.daily || transfer.quiz);
