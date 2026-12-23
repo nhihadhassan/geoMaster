@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Link from "next/link";
+import { LandingFooter } from "@/components/game/LandingFooter";
 import { MovedNotice } from "@/components/game/MovedNotice";
 import { emeraldCtaClass } from "@/components/game/QuizCta";
 
@@ -138,7 +138,7 @@ export function LandingPage({
               duration: 0.56,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative z-20 mt-auto flex w-full flex-col items-center gap-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:gap-5 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+            className="relative z-20 mt-auto flex w-full flex-col items-center gap-4 sm:gap-5 [@media(max-height:500px)]:pt-2"
           >
               {onStartDailyChallenge ? (
                 <button
@@ -191,19 +191,7 @@ export function LandingPage({
                   Explore Map
                 </button>
               </div>
-              <nav aria-label="Progress and policies" className="flex text-sm text-cyan-50/80">
-                {/* Home-screen apps open here with no address bar, so this is
-                    their only way to paste a transfer code. */}
-                <Link href="/move-progress" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-                  Move progress
-                </Link>
-                <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-                  Privacy
-                </Link>
-                <Link href="/terms" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-                  Terms
-                </Link>
-              </nav>
+              <LandingFooter />
           </motion.div>
         </div>
       </div>

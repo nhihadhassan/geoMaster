@@ -31,6 +31,22 @@ test("landing leads into quiz setup and a running quiz", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Give Up/ })).toHaveCount(0);
 });
 
+test("the landing credits its maker, and the map does not", async ({ page }) => {
+  await openFresh(page);
+
+  await expect(
+    page.getByRole("link", { name: "Made by Nhihad Hassan, Toronto photographer" }),
+  ).toHaveAttribute("href", "https://www.nhihadhassan.ca");
+
+  const projects = page.getByRole("list", { name: "More projects" }).getByRole("link");
+
+  await expect(projects).toHaveText(["Reel Talk, film diary", "Bhalo, language lessons"]);
+  await expect(projects.last()).toBeInViewport({ ratio: 1 });
+
+  await visible(page.getByRole("button", { name: "Explore Map" })).click();
+  await expect(page.locator("footer")).toHaveCount(0);
+});
+
 test("a finished quiz offers the next action and can be retried", async ({
   page,
 }) => {

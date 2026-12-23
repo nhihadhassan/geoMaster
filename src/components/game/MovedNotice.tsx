@@ -47,7 +47,7 @@ export function MovedNotice() {
   return (
     <aside
       aria-labelledby="moved-heading"
-      className="relative z-20 mb-4 mt-5 flex w-full max-w-md flex-col items-center gap-3 rounded-3xl border border-cyan-100/20 bg-[#071018]/92 p-4 [@media(max-height:500px)]:my-2 [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:py-2 [@media(max-height:500px)]:text-left"
+      className="relative z-20 mb-4 mt-5 flex w-full max-w-md flex-col items-center gap-3 rounded-3xl border border-cyan-100/20 bg-[#071018]/92 p-4 [@media(max-height:500px)]:mb-0 [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:py-2 [@media(max-height:500px)]:text-left"
     >
       <div className="flex-1">
         <h2 id="moved-heading" className="text-base font-semibold text-slate-50">
