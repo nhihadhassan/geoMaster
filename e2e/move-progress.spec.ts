@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./fixtures";
 import { openFresh, visible } from "./helpers";
 
 const NEW_SITE_URL = "https://geomaster.nhihadhassan.ca";

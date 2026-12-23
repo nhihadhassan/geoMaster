@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures";
 
 // The globe turns, so one glance can miss an overlap. Sample for a while.
 const overlaps = () =>
