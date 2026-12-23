@@ -38,9 +38,17 @@ test("the landing credits its maker, and the map does not", async ({ page }) => 
     page.getByRole("link", { name: "Made by Nhihad Hassan, Toronto photographer" }),
   ).toHaveAttribute("href", "https://www.nhihadhassan.ca");
 
-  const projects = page.getByRole("list", { name: "More projects" }).getByRole("link");
+  const projects = page.getByRole("list", { name: "Projects" }).getByRole("listitem");
 
-  await expect(projects).toHaveText(["Reel Talk, film diary", "Bhalo, language lessons"]);
+  await expect(projects).toHaveText([
+    "Reel Talk",
+    "GeoMaster",
+    "Bhalo",
+    "Encore",
+    "FairShare",
+    "BudgetBuddy",
+  ]);
+  await expect(projects.getByRole("link")).toHaveCount(5);
   await expect(projects.last()).toBeInViewport({ ratio: 1 });
 
   await visible(page.getByRole("button", { name: "Explore Map" })).click();
