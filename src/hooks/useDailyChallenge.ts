@@ -53,7 +53,8 @@ export function useDailyChallenge() {
     }
 
     const timeoutId = window.setTimeout(() => {
-      setRecord((current) => recordDailyCompletion(current));
+      // Re-read rather than extend this tab's copy, which may be out of date.
+      setRecord(recordDailyCompletion(readDailyRecord()));
     }, 0);
 
     return () => window.clearTimeout(timeoutId);

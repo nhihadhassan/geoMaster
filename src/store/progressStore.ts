@@ -17,10 +17,10 @@ import {
   type ProgressMap,
 } from "@/utils/countryMastery";
 
-const PROGRESS_KEY = "geomaster-progress-v1";
-const PROGRESS_VERSION = 1;
+export const PROGRESS_KEY = "geomaster-progress-v1";
+export const PROGRESS_VERSION = 1;
 
-type StoredProgress = {
+export type StoredProgress = {
   v: number;
   countries: ProgressMap;
   lastPlayedAt: number;
@@ -121,7 +121,9 @@ export const useProgressStore = create<ProgressState>((set, get) => ({
     }
 
     const now = Date.now();
-    const state = get();
+    // Build on what is saved, not on this tab's copy: another tab may have
+    // finished a run or brought progress in since this one loaded.
+    const state = readStoredProgress();
     const countries = entries.reduce(
       (progressMap, entry) => applyEntry(progressMap, entry, now),
       state.countries,
