@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+/** Names only, to keep the landing on one screen. This site has no link. */
+const PROJECTS: { href?: string; label: string }[] = [
+  { href: "https://reeltalk.nhihadhassan.ca", label: "Reel Talk" },
+  { label: "GeoMaster" },
+  { href: "https://bhalo.nhihadhassan.ca", label: "Bhalo" },
+  { href: "https://encore.nhihadhassan.ca", label: "Encore" },
+  { href: "https://fairshare.nhihadhassan.ca", label: "FairShare" },
+  { href: "https://budgetbuddy.nhihadhassan.ca", label: "BudgetBuddy" },
+];
+
 const linkClass =
   "inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:text-[#bae6fd] focus-visible:outline-2 focus-visible:outline-[#bae6fd]";
 const pageLinkClass = `${linkClass} px-3 hover:underline`;
@@ -31,23 +41,29 @@ export function LandingFooter() {
           Made by Nhihad Hassan, Toronto photographer
         </a>
         <div className="flex items-center gap-x-5">
-          <p id="more-projects" className="font-semibold max-sm:hidden">
-            More projects
+          <p id="projects" className="font-semibold max-sm:hidden">
+            Projects
           </p>
           <ul
-            aria-labelledby="more-projects"
-            className="flex flex-wrap justify-center gap-x-5"
+            aria-labelledby="projects"
+            className="grid grid-cols-3 justify-items-center gap-x-5 sm:flex"
           >
-            <li>
-              <a href="https://reeltalk.nhihadhassan.ca" className={linkClass}>
-                Reel Talk, film diary
-              </a>
-            </li>
-            <li>
-              <a href="https://bhalo.nhihadhassan.ca" className={linkClass}>
-                Bhalo, language lessons
-              </a>
-            </li>
+            {PROJECTS.map(({ href, label }) => (
+              <li key={label}>
+                {href ? (
+                  <a href={href} className={linkClass}>
+                    {label}
+                  </a>
+                ) : (
+                  <span
+                    aria-current="true"
+                    className="inline-flex min-h-11 items-center font-medium text-slate-50"
+                  >
+                    {label}
+                  </span>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

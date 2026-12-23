@@ -235,7 +235,7 @@ test("the notice never covers the title or the start buttons", async ({
       .toBe(true);
 
     // On the shortest screens the links below need a scroll, which must work.
-    const last = page.getByRole("link", { name: "Bhalo, language lessons" });
+    const last = page.getByRole("link", { name: "BudgetBuddy" });
 
     await last.scrollIntoViewIfNeeded();
     await expect(last, size).toBeInViewport({ ratio: 1 });
