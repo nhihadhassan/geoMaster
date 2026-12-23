@@ -19,7 +19,7 @@ const pageLinkClass = `${linkClass} px-3 hover:underline`;
  *  behind the text. */
 export function LandingFooter() {
   return (
-    <footer className="-mx-4 -mb-6 -mt-4 self-stretch bg-[linear-gradient(rgba(5,8,12,0),rgba(5,8,12,0.92)_1.25rem)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 text-[13px] text-slate-300 sm:-mx-6 sm:-mb-8 sm:px-6">
+    <footer data-globe-keep-clear className="-mx-4 -mb-6 -mt-4 self-stretch bg-[linear-gradient(rgba(5,8,12,0),rgba(5,8,12,0.92)_1.25rem)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 text-[13px] text-slate-300 sm:-mx-6 sm:-mb-8 sm:px-6">
       <nav aria-label="Progress and policies" className="flex justify-center text-sm">
         {/* Home-screen apps open here with no address bar, so this is
             their only way to paste a transfer code. */}

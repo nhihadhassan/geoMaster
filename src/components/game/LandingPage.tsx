@@ -123,7 +123,7 @@ export function LandingPage({
             transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
             className="flex w-full flex-col items-center pt-[8vh] sm:pt-[7vh]"
           >
-            <h1 className="bg-[linear-gradient(180deg,#e7fbff_0%,#8ddfed_36%,#246275_72%,#101922_100%)] bg-clip-text text-[clamp(3.55rem,14.5vw,9rem)] font-bold leading-[0.84] text-transparent drop-shadow-[0_24px_32px_rgba(0,0,0,0.82)] sm:leading-[0.82]">
+            <h1 data-globe-keep-clear className="bg-[linear-gradient(180deg,#e7fbff_0%,#8ddfed_36%,#246275_72%,#101922_100%)] bg-clip-text text-[clamp(3.55rem,14.5vw,9rem)] font-bold leading-[0.84] text-transparent drop-shadow-[0_24px_32px_rgba(0,0,0,0.82)] sm:leading-[0.82]">
               GeoMaster
             </h1>
           </motion.div>
@@ -142,6 +142,7 @@ export function LandingPage({
           >
               {onStartDailyChallenge ? (
                 <button
+                  data-globe-keep-clear
                   type="button"
                   onClick={onStartDailyChallenge}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-100/20 bg-[#071018]/80 px-4 py-2 text-sm font-medium text-cyan-50/82 shadow-[0_12px_24px_-10px_rgba(0,0,0,0.6)] backdrop-blur-sm transition hover:border-cyan-100/34 hover:text-cyan-50 focus:outline-none focus:ring-2 focus:ring-cyan-200/70 focus:ring-offset-2 focus:ring-offset-[#05080c]"
@@ -165,6 +166,7 @@ export function LandingPage({
               <div className="flex w-full max-w-md flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center">
                 {primaryAction ? (
                   <button
+                    data-globe-keep-clear
                     type="button"
                     onClick={primaryAction.action}
                     className={`min-h-11 rounded-full px-6 py-3 text-base font-semibold shadow-[0_0_34px_rgba(52,211,153,0.22)] focus:outline-none focus:ring-2 focus:ring-emerald-200/80 focus:ring-offset-2 focus:ring-offset-[#05080c] ${emeraldCtaClass}`}
@@ -173,6 +175,7 @@ export function LandingPage({
                   </button>
                 ) : null}
                 <button
+                  data-globe-keep-clear
                   type="button"
                   onClick={onStartQuiz}
                   className={`min-h-11 rounded-full px-6 py-3 text-base font-semibold shadow-[0_20px_25px_-5px_rgba(0,0,0,0.30)] focus:outline-none focus:ring-2 focus:ring-emerald-200/80 focus:ring-offset-2 focus:ring-offset-[#05080c] ${
@@ -184,6 +187,7 @@ export function LandingPage({
                   {hasActiveQuiz && onResumeQuiz ? "New Quiz" : "Choose a Quiz"}
                 </button>
                 <button
+                  data-globe-keep-clear
                   type="button"
                   onClick={onExploreMap}
                   className="min-h-11 rounded-full border border-cyan-100/24 bg-[#071018]/92 px-6 py-3 text-base font-semibold text-cyan-50 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(186,230,253,0.16)] transition hover:border-cyan-100/36 hover:bg-[#0b1822] focus:outline-none focus:ring-2 focus:ring-cyan-200/70 focus:ring-offset-2 focus:ring-offset-[#05080c]"

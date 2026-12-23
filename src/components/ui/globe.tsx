@@ -70,6 +70,49 @@ const MAP_SAMPLES_CONSTRAINED = 12_000;
 // the single largest cost on the landing.
 const LABEL_PROJECTION_INTERVAL_MS = 125;
 
+// Past this point across the globe, a label sits to the left of its dot.
+const LABEL_FLIP_X = 0.58;
+
+// Page content marked with this stays free of city labels.
+const KEEP_CLEAR_SELECTOR = "[data-globe-keep-clear]";
+const KEEP_CLEAR_GAP_PX = 12;
+
+/** Whether a label at (x, y) on the globe would touch marked content. An
+ *  unmeasured label counts as touching, so it never flashes over a button. */
+const isLabelBlocked = (
+  globe: HTMLElement,
+  name: string,
+  x: number,
+  y: number,
+) => {
+  const node = globe.querySelector<HTMLElement>(
+    `[data-globe-city-label="${name}"]`,
+  );
+
+  if (!node) {
+    return true;
+  }
+
+  const bounds = globe.getBoundingClientRect();
+  const anchorX = bounds.left + x * bounds.width;
+  const anchorY = bounds.top + y * bounds.height;
+  const left = x > LABEL_FLIP_X ? anchorX - node.offsetWidth : anchorX;
+  const top = anchorY - node.offsetHeight / 2;
+
+  return Array.from(document.querySelectorAll(KEEP_CLEAR_SELECTOR)).some(
+    (element) => {
+      const rect = element.getBoundingClientRect();
+
+      return (
+        left < rect.right + KEEP_CLEAR_GAP_PX &&
+        left + node.offsetWidth > rect.left - KEEP_CLEAR_GAP_PX &&
+        top < rect.bottom + KEEP_CLEAR_GAP_PX &&
+        top + node.offsetHeight > rect.top - KEEP_CLEAR_GAP_PX
+      );
+    },
+  );
+};
+
 const toGlobeVector = ([latitude, longitude]: [number, number]) => {
   const lat = (latitude * Math.PI) / 180;
   const lng = (longitude * Math.PI) / 180 - Math.PI;
@@ -84,12 +127,14 @@ const projectCityLabels = ({
   phi,
   theta,
   scale,
+  isBlocked,
 }: {
   labels: GlobeCityLabel[];
   maxVisibleLabels: number;
   phi: number;
   theta: number;
   scale: number;
+  isBlocked: (name: string, x: number, y: number) => boolean;
 }) => {
   const cosTheta = Math.cos(theta);
   const sinTheta = Math.sin(theta);
@@ -123,7 +168,11 @@ const projectCityLabels = ({
     })
     .sort((first, second) => second.depth - first.depth)
     .map((label) => {
-      const visible = label.visible && visibleCount < maxVisibleLabels;
+      // Checked before counting, so a blocked city gives up its slot.
+      const visible =
+        label.visible &&
+        visibleCount < maxVisibleLabels &&
+        !isBlocked(label.name, label.x, label.y);
 
       if (visible) {
         visibleCount += 1;
@@ -152,6 +201,7 @@ export function Globe({
   const prefersReducedMotion = usePrefersReducedMotion();
   const performanceMode = useMobilePerformanceMode(prefersReducedMotion);
   const holdStill = prefersReducedMotion;
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const phiRef = useRef(config.phi ?? 0);
   const widthRef = useRef(0);
@@ -245,6 +295,9 @@ export function Globe({
             phi: phiRef.current + rotationRef.current,
             theta: globeConfig.theta,
             scale: globeConfig.scale ?? 1,
+            isBlocked: (name, x, y) =>
+              !containerRef.current ||
+              isLabelBlocked(containerRef.current, name, x, y),
           }),
         );
       }
@@ -268,6 +321,7 @@ export function Globe({
 
   return (
     <div
+      ref={containerRef}
       className={cn(
         "absolute inset-0 mx-auto aspect-square w-full max-w-[600px]",
         className,
@@ -310,12 +364,12 @@ export function Globe({
                 left: `${city.x * 100}%`,
                 top: `${city.y * 100}%`,
                 transform:
-                  city.x > 0.58
+                  city.x > LABEL_FLIP_X
                     ? "translate(-100%, -50%)"
                     : "translate(0, -50%)",
               }}
             >
-              {city.x > 0.58 ? (
+              {city.x > LABEL_FLIP_X ? (
                 <>
                   <span className="rounded-full border border-cyan-100/18 bg-[#071018]/86 px-2.5 py-1 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.18em] text-cyan-50 shadow-[0_10px_22px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(186,230,253,0.14)] backdrop-blur-md">
                     {city.name}
