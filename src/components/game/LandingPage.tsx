@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { emeraldCtaClass } from "@/components/game/QuizCta";
 
 import {
@@ -186,6 +187,14 @@ export function LandingPage({
                   Explore Map
                 </button>
               </div>
+              <nav aria-label="Policies" className="flex text-sm text-cyan-50/80">
+                <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="inline-flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                  Terms
+                </Link>
+              </nav>
           </motion.div>
         </div>
       </div>
