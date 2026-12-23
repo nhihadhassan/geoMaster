@@ -5,7 +5,7 @@ import { browserStorage } from "@/utils/browserStorage";
 import { getCountriesForRegion, type QuizRegion } from "@/data/countries";
 import type { CountryResult, GameMode } from "@/store/gameTypes";
 
-const QUIZ_PROGRESS_KEY = "geomaster-quiz-progress";
+export const QUIZ_PROGRESS_KEY = "geomaster-quiz-progress";
 export const QUIZ_PROGRESS_VERSION = 3;
 
 export type QuizProgressSnapshot = {

@@ -5,7 +5,7 @@ import { browserStorage } from "@/utils/browserStorage";
 // localStorage and there is no leaderboard, account, or network call.
 import { countries } from "@/data/countries";
 
-const DAILY_KEY = "geomaster-daily-v1";
+export const DAILY_KEY = "geomaster-daily-v1";
 const DAILY_COUNT = 12;
 
 export type DailyRecord = {

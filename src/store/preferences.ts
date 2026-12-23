@@ -3,9 +3,9 @@ import { browserStorage } from "@/utils/browserStorage";
 // Small localStorage-backed preference helpers for the game store.
 // Extracted from gameStore.ts unchanged; every reader is SSR-safe and every
 // writer tolerates storage being unavailable.
-const AUTO_HIDE_CORRECT_CARD_KEY = "geomaster-auto-hide-correct-card";
-const SOUND_EFFECTS_ENABLED_KEY = "geomaster-sound-effects-enabled";
-const TIMER_MULTIPLIER_KEY = "geomaster-timer-multiplier";
+export const AUTO_HIDE_CORRECT_CARD_KEY = "geomaster-auto-hide-correct-card";
+export const SOUND_EFFECTS_ENABLED_KEY = "geomaster-sound-effects-enabled";
+export const TIMER_MULTIPLIER_KEY = "geomaster-timer-multiplier";
 
 export const readInitialAutoHideCorrectCard = () => {
   if (typeof window === "undefined") {
@@ -70,7 +70,7 @@ export const persistTimerMultiplier = (multiplier: number) => {
 
 // Untimed practice: the clock is hidden and never runs out, so a player can
 // work through a region without pressure. Persisted alongside the multiplier.
-const TIMER_MODE_KEY = "geomaster-timer-mode";
+export const TIMER_MODE_KEY = "geomaster-timer-mode";
 
 export type TimerMode = "timed" | "untimed";
 
@@ -94,7 +94,7 @@ export const persistTimerMode = (mode: TimerMode) => {
 
 // Last-used quiz setup, so a returning player can start again in one tap
 // instead of re-picking a region and mode every session.
-const LAST_SETUP_KEY = "geomaster-last-setup";
+export const LAST_SETUP_KEY = "geomaster-last-setup";
 
 export type LastSetup = {
   region: string;

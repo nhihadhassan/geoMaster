@@ -11,11 +11,12 @@ export default function PrivacyPage() {
   return (
     <PolicyPage>
       <h1>GeoMaster privacy</h1>
-      <p>Effective December 22, 2026</p>
+      <p>Effective December 23, 2026</p>
       <p>GeoMaster is a free geography game run by one person, Nhihad Hassan, in Ontario, Canada. You do not need an account, and your scores and progress stay in your browser. The map and some pictures come from other companies, explained below.</p>
       <h2>What stays on your device</h2>
       <p>GeoMaster uses your browser&apos;s storage for your progress, any quiz in progress, daily challenge results, and settings such as sound and timer. We do not receive this information.</p>
       <p>To erase it, clear this site&apos;s data in your browser. Your progress will be gone, and we cannot restore it. GeoMaster does not use advertising cookies or its own analytics.</p>
+      <p>If you move your progress to another address, it travels inside the link, code or file you choose. We do not receive it, but anyone you give that link, code or file to can see your scores.</p>
       <h2>The map</h2>
       <p>The map is provided by <strong>Mapbox</strong>. When it loads, your browser contacts Mapbox directly. Mapbox receives your IP address, browser details and the parts of the map you load.</p>
       <p>Mapbox&apos;s map software also sends usage information to Mapbox and <strong>stores a random identifier in your browser</strong>, which it replaces about every 24 hours. GeoMaster does not use that identifier. See <a href="https://www.mapbox.com/legal/privacy">Mapbox&apos;s privacy policy</a> and its <a href="https://www.mapbox.com/telemetry">telemetry page</a>.</p>
