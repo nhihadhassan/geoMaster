@@ -900,7 +900,7 @@ export function CaribbeanInsetMap({
         className={`absolute bottom-[calc(8.5rem+env(safe-area-inset-bottom))] right-3 z-20 min-h-11 rounded-full border px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-black/25 backdrop-blur-xl transition hover:text-white sm:hidden ${
           hasCaribbeanAttention
             ? "border-cyan-100/28 bg-cyan-300/18 text-cyan-50"
-            : "border-white/12 bg-zinc-950/58 text-white/72"
+            : "border-white/12 bg-[#132a30]/94 text-white/72"
         }`}
         aria-label="Open Caribbean detail map"
       >
@@ -916,7 +916,7 @@ export function CaribbeanInsetMap({
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 12, scale: 0.98 }}
       transition={{ type: "spring", stiffness: 260, damping: 28 }}
-      className={`absolute inset-x-3 bottom-[calc(8.85rem+env(safe-area-inset-bottom))] z-20 overflow-hidden rounded-2xl border border-white/12 bg-zinc-950/56 p-2 text-white shadow-xl shadow-black/28 backdrop-blur-xl sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-36 sm:w-[min(19rem,calc(100vw-2.5rem))] sm:rounded-3xl sm:p-3 ${
+      className={`absolute inset-x-3 bottom-[calc(8.85rem+env(safe-area-inset-bottom))] z-20 overflow-hidden rounded-2xl border border-white/12 bg-[#132a30]/94 p-2 text-white shadow-xl shadow-black/28 backdrop-blur-xl sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-36 sm:w-[min(19rem,calc(100vw-2.5rem))] sm:rounded-3xl sm:p-3 ${
         keyboardActive
           ? "top-[calc(10.75rem+env(safe-area-inset-top))] bottom-[calc(10rem+env(safe-area-inset-bottom))] z-30"
           : ""

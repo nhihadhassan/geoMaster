@@ -146,7 +146,7 @@ export function PremiumControls({
         }
       }}
       disabled={isQuizLocked}
-      className="absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-20 min-h-11 max-w-[calc(100vw-8rem)] rounded-full border border-white/12 bg-zinc-950/58 px-4 py-2 text-sm font-semibold text-white/76 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/68 hover:text-white disabled:cursor-default disabled:opacity-78 sm:bottom-48 sm:left-5 sm:max-w-[calc(100vw-1.5rem)]"
+      className="absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-20 min-h-11 max-w-[calc(100vw-8rem)] rounded-full border border-white/12 bg-[#132a30]/94 px-4 py-2 text-sm font-semibold text-white/76 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/68 hover:text-white disabled:cursor-default disabled:opacity-78 sm:bottom-48 sm:left-5 sm:max-w-[calc(100vw-1.5rem)]"
       aria-label={
         isQuizLocked
           ? `Region locked during quiz: ${selectedLabel}`
@@ -474,7 +474,7 @@ export function PremiumControls({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
             onClick={() => onPanelOpenChange(true)}
-            className="absolute bottom-28 left-5 z-20 hidden min-h-11 rounded-full border border-white/12 bg-zinc-950/52 px-4 py-2 text-sm font-semibold text-white/70 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/64 hover:text-white sm:block"
+            className="absolute bottom-28 left-5 z-20 hidden min-h-11 rounded-full border border-white/12 bg-[#132a30]/94 px-4 py-2 text-sm font-semibold text-white/70 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/64 hover:text-white sm:block"
             aria-label="Open region and mode menu"
           >
             Regions · {selectedLabel}
