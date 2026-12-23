@@ -60,6 +60,11 @@ export function useOverlayFocus(
         : [];
     const focusTarget = getFocusableElements()[0];
     const focusTimeoutId = window.setTimeout(() => {
+      // On a busy device the player can get here first; leave them where they are.
+      if (root?.contains(document.activeElement)) {
+        return;
+      }
+
       focusTarget?.focus({ preventScroll: true });
     }, 0);
 

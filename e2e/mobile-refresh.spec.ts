@@ -25,6 +25,23 @@ test("short-phone setup exposes all modes, timer, and explicit radio selection",
   await expect(page.locator("#quiz-region-options")).toHaveCount(1);
 });
 
+test("a slow setup panel does not take focus back from the player", async ({ page }) => {
+  await openFresh(page);
+  // Hold back the panel's own focus step, as a busy device does.
+  await page.evaluate(() => {
+    const setTimeoutNow = window.setTimeout.bind(window);
+    window.setTimeout = ((handler: () => void, delay?: number) =>
+      setTimeoutNow(handler, delay || 400)) as typeof window.setTimeout;
+  });
+  await openQuizSetup(page);
+  const name = page.getByRole("radio", { name: "Name countries" });
+  await name.focus();
+  await page.waitForTimeout(600);
+  await expect(name).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("radio", { name: "Identify a country" })).toBeChecked();
+});
+
 test("pause keeps focus and background inert, then restores the pause control", async ({ page }) => {
   await openFresh(page);
   await openQuizSetup(page);
