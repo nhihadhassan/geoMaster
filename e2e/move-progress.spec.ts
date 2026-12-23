@@ -52,6 +52,10 @@ const serveBothAddresses = async (page: Page, baseURL: string) => {
   return requested;
 };
 
+// The app prefetches links in the background, so a request can still be on its
+// way through the handler above when a test finishes.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: "ignoreErrors" }));
+
 const store = (page: Page, values: Record<string, string>) =>
   page.evaluate((entries) => {
     Object.entries(entries).forEach(([key, value]) =>

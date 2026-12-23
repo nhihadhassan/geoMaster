@@ -65,6 +65,11 @@ export const test = base.extend<{ mapboxStub: void }>({
       }
 
       await use();
+
+      if (stubMapbox) {
+        // The map may still be asking for something when a test finishes.
+        await context.unrouteAll({ behavior: "ignoreErrors" });
+      }
     },
     { auto: true },
   ],
