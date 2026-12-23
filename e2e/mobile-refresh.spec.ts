@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures";
 import { countries } from "../src/data/countries";
 import { openFresh, openQuizSetup, startConfiguredQuiz, visible } from "./helpers";
 

@@ -24,8 +24,11 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "line" : [["list"]],
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
+  // GitHub's machines draw the globe without a graphics card, at a few frames a
+  // second. Animations advance per frame there, so a dialog that closes in a
+  // second locally can need more than ten. What is checked stays the same.
+  timeout: process.env.CI ? 150_000 : 60_000,
+  expect: { timeout: process.env.CI ? 30_000 : 10_000 },
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "on-first-retry",

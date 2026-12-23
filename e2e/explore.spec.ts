@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures";
 import { exploreSearchBox, openFresh, visible } from "./helpers";
 
 test("explore search finds a country and opens its details", async ({

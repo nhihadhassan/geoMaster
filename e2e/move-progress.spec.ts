@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./fixtures";
 import { openFresh, visible } from "./helpers";
 
 const NEW_SITE_URL = "https://geomaster.nhihadhassan.ca";
@@ -50,6 +51,10 @@ const serveBothAddresses = async (page: Page, baseURL: string) => {
 
   return requested;
 };
+
+// The app prefetches links in the background, so a request can still be on its
+// way through the handler above when a test finishes.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: "ignoreErrors" }));
 
 const store = (page: Page, values: Record<string, string>) =>
   page.evaluate((entries) => {
