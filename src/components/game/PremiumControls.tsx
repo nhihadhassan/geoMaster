@@ -146,7 +146,7 @@ export function PremiumControls({
         }
       }}
       disabled={isQuizLocked}
-      className="absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-20 min-h-11 max-w-[calc(100vw-8rem)] rounded-full border border-white/12 bg-zinc-950/58 px-4 py-2 text-sm font-semibold text-white/76 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/68 hover:text-white disabled:cursor-default disabled:opacity-78 sm:bottom-28 sm:left-5 sm:max-w-[calc(100vw-1.5rem)]"
+      className="absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-20 min-h-11 max-w-[calc(100vw-8rem)] rounded-full border border-white/12 bg-zinc-950/58 px-4 py-2 text-sm font-semibold text-white/76 shadow-lg shadow-black/25 backdrop-blur-xl transition hover:bg-zinc-950/68 hover:text-white disabled:cursor-default disabled:opacity-78 sm:bottom-48 sm:left-5 sm:max-w-[calc(100vw-1.5rem)]"
       aria-label={
         isQuizLocked
           ? `Region locked during quiz: ${selectedLabel}`

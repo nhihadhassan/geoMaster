@@ -2,6 +2,7 @@ import worldCountries from "../src/data/world-countries.geo.json" with { type: "
 import { cities } from "../src/data/cities.ts";
 import { countries, type ContinentQuizRegion } from "../src/data/countries.ts";
 import { countryStories } from "../src/data/countryStories.ts";
+import { featuredCountryImages } from "../src/data/featuredCountryImages.ts";
 import {
   expectedRegionCounts,
   expectedRegionMembershipCount,
@@ -448,6 +449,12 @@ for (const [input, expectedIso] of matcherSmokeTests) {
 
   if (actualIso !== expectedIso) {
     errors.push(`Matcher smoke test failed for "${input}": expected ${expectedIso}, got ${actualIso}.`);
+  }
+}
+
+for (const [iso, image] of Object.entries(featuredCountryImages)) {
+  if (!image.credit || !image.license || !image.sourceUrl) {
+    errors.push(`${iso} featured photo must include credit, license, and sourceUrl.`);
   }
 }
 

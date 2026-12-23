@@ -54,6 +54,9 @@ const ResultsDashboard = dynamic(
     ),
   { ssr: false },
 );
+/** Extra reach around a small-country guide circle, for fingertips. */
+const GUIDE_TAP_SLOP_PX = 8;
+
 const TypeToFillInput = dynamic(
   () =>
     import("@/components/game/TypeToFillInput").then(
@@ -156,6 +159,7 @@ import {
   subdivisionFeatureCollection,
 } from "@/data/learningFeatures";
 import { buildSmallCountryGuideCollections } from "@/data/smallCountryGuides";
+import { resolveClickedCountry } from "@/utils/clickedCountry";
 import {
   useWorldTopology,
   type CountryProperties,
@@ -231,7 +235,19 @@ export function MapContainer() {
   const feedbackGlowTimeoutRef = useRef<number | null>(null);
   const missFeedbackTimeoutRef = useRef<number | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
-  const [mapError, setMapError] = useState<string | null>(null);
+  const [mapError, setMapError] = useState<"loading" | "transient" | null>(
+    null,
+  );
+  // A passing failure (one tile, say) should not leave a box on screen.
+  useEffect(() => {
+    if (mapError !== "transient") {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => setMapError(null), 6000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [mapError]);
   // A fatal failure means the canvas will never render (no WebGL, or the Map
   // constructor threw). Transient tile/style errors keep using the toast.
   const [mapFatalError, setMapFatalError] = useState<string | null>(null);
@@ -1777,6 +1793,7 @@ export function MapContainer() {
     const container = mapNodeRef.current;
     let map: Map | null = null;
     let cancelled = false;
+    let mapHasLoaded = false;
 
     const failFatally = (message: string) => {
       if (cancelled) {
@@ -1845,6 +1862,8 @@ export function MapContainer() {
       );
 
       createdMap.once("load", () => {
+        mapHasLoaded = true;
+        setMapError(null);
         hideMapLabelsAndRoads(createdMap);
         addTerrainAndFog(createdMap, {
           terrainEnabled: !initialMapPerformanceModeRef.current,
@@ -1856,7 +1875,8 @@ export function MapContainer() {
 
       createdMap.on("error", (event) => {
         if (event.error?.message) {
-          setMapError(event.error.message);
+          console.warn("Map error:", event.error.message);
+          setMapError(mapHasLoaded ? "transient" : "loading");
           setMapLoaded(true);
           setMapDebug({ mapLoaded: true, ...getMapDebugSnapshot(createdMap) });
         }
@@ -2413,7 +2433,28 @@ export function MapContainer() {
         return;
       }
 
-      const clickedIso = iso && quizCountryIdList.includes(iso) ? iso : null;
+      const { x, y } = event.point;
+      const circleIsos = map.getLayer(GUIDE_CIRCLE_LAYER_ID)
+        ? map
+            .queryRenderedFeatures(
+              [
+                [x - GUIDE_TAP_SLOP_PX, y - GUIDE_TAP_SLOP_PX],
+                [x + GUIDE_TAP_SLOP_PX, y + GUIDE_TAP_SLOP_PX],
+              ],
+              { layers: [GUIDE_CIRCLE_LAYER_ID] },
+            )
+            .map((circle) => String(circle.properties?.iso_a3 ?? ""))
+        : [];
+      const resolvedIso = resolveClickedCountry({
+        targetIso:
+          useGameStore.getState().currentTargetCountry?.iso_a3 ?? null,
+        landIso: iso,
+        circleIsos,
+      });
+      const clickedIso =
+        resolvedIso && quizCountryIdList.includes(resolvedIso)
+          ? resolvedIso
+          : null;
       const result = submitMapClickGuess(clickedIso, "main");
 
       if (
@@ -2746,6 +2787,7 @@ export function MapContainer() {
         animate={{ opacity: atlasLoading ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 120, damping: 26 }}
         className="pointer-events-none absolute inset-0 z-30 grid place-items-center bg-[#05080c]/82 backdrop-blur-sm"
+        aria-hidden={!atlasLoading}
       >
         <p className="rounded-full border border-white/12 bg-white/8 px-5 py-3 text-sm font-medium text-white/70">
           Initializing terrain engine...
@@ -2985,8 +3027,22 @@ export function MapContainer() {
       ) : null}
 
       {mapError ? (
-        <div className="absolute left-5 top-24 z-40 max-w-sm rounded-2xl border border-red-300/20 bg-red-950/40 p-4 text-sm text-red-50 shadow-xl backdrop-blur-xl">
-          {mapError}
+        <div
+          role="status"
+          className="absolute left-5 top-24 z-40 flex max-w-sm items-center gap-3 rounded-2xl border border-red-300/20 bg-red-950/80 p-4 text-sm text-red-50 shadow-xl backdrop-blur-xl"
+        >
+          <p>
+            {mapError === "transient"
+              ? "Some map details couldn’t load."
+              : "The map is having trouble loading. Check your connection, then reload the page."}
+          </p>
+          <button
+            type="button"
+            onClick={() => setMapError(null)}
+            className="min-h-11 shrink-0 rounded-full border border-white/20 px-3 text-xs font-semibold"
+          >
+            Dismiss
+          </button>
         </div>
       ) : null}
     </main>

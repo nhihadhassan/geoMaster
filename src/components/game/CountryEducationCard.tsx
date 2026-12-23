@@ -77,6 +77,39 @@ function FactIcon({ name }: { name: IconName }) {
   );
 }
 
+/** Author, licence and source, which Creative Commons photos require. */
+function PhotoCredit({
+  image,
+}: {
+  image: NonNullable<Country["education"]["featuredImage"]>;
+}) {
+  const link = (href: string, text: string) => (
+    <a href={href} target="_blank" rel="noreferrer" className="underline">
+      {text}
+    </a>
+  );
+
+  return (
+    <>
+      {image.credit}
+      {image.license ? (
+        <>
+          {" · "}
+          {image.licenseUrl
+            ? link(image.licenseUrl, image.license)
+            : image.license}
+        </>
+      ) : null}
+      {image.sourceUrl ? (
+        <>
+          {" · "}
+          {link(image.sourceUrl, "Wikimedia Commons")}
+        </>
+      ) : null}
+    </>
+  );
+}
+
 export function CountryEducationCard({
   country,
   variant = "review",
@@ -188,7 +221,7 @@ export function CountryEducationCard({
           <summary>{story ? "Read the country story" : `More about ${country.name}`}</summary>
           {education.featuredImage ? <figure>
             <img src={education.featuredImage.src} alt={education.featuredImage.alt} loading="lazy" onError={(event) => { event.currentTarget.closest("figure")?.setAttribute("hidden", ""); }} />
-            {education.featuredImage.credit ? <figcaption>{education.featuredImage.credit}</figcaption> : null}
+            <figcaption><PhotoCredit image={education.featuredImage} /></figcaption>
           </figure> : null}
           {story?.title ? <h4>{story.title}</h4> : null}
           {storyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -273,11 +306,9 @@ export function CountryEducationCard({
                   event.currentTarget.style.display = "none";
                 }}
               />
-              {education.featuredImage.credit ? (
-                <figcaption className="absolute inset-x-0 bottom-0 bg-slate-950/58 px-2 py-1 text-[0.55rem] font-medium text-white/52">
-                  {education.featuredImage.credit}
-                </figcaption>
-              ) : null}
+              <figcaption className="absolute inset-x-0 bottom-0 bg-slate-950/72 px-2 py-1 text-[0.6rem] font-medium leading-4 text-white/80">
+                <PhotoCredit image={education.featuredImage} />
+              </figcaption>
             </>
           ) : (
             <div className="relative flex h-full flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_18%_20%,rgba(125,211,252,0.24),transparent_34%),linear-gradient(135deg,rgba(15,23,42,0.92),rgba(8,47,73,0.55))] p-4">
