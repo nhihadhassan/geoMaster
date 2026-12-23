@@ -6,7 +6,9 @@ import {
   applyTransfer,
   fromText,
   hasProgress,
+  isHomeScreenApp,
   mergeTransfers,
+  readBrowserProgress,
   readTransfer,
   summarize,
   toBackup,
@@ -29,24 +31,10 @@ const buttonRowClass = "mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap";
 const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`;
 
-// A home-screen app keeps its own storage, so a link opened from it would put
-// the progress in the browser instead of in the new app.
-const isHomeScreenApp = () =>
-  window.matchMedia("(display-mode: standalone)").matches ||
-  (navigator as { standalone?: boolean }).standalone === true;
-
-const readOwn = () => {
-  try {
-    return readTransfer(window.localStorage);
-  } catch {
-    return null;
-  }
-};
-
 function SendProgress() {
   const [own, setOwn] = useState<Transfer | null>(null);
   const [code, setCode] = useState<string | null>(null);
-  const [showLink, setShowLink] = useState(false);
+  const [homeScreenApp, setHomeScreenApp] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -54,14 +42,14 @@ function SendProgress() {
     let current = true;
 
     const load = async () => {
-      const transfer = readOwn();
+      const transfer = readBrowserProgress();
       const nextCode =
         transfer && hasProgress(transfer) ? await toCode(transfer) : null;
 
       if (current) {
         setOwn(transfer);
         setCode(nextCode);
-        setShowLink(!isHomeScreenApp());
+        setHomeScreenApp(isHomeScreenApp());
         setReady(true);
       }
     };
@@ -96,13 +84,15 @@ function SendProgress() {
 
   const stats = summarize(own);
   const link = `${NEW_SITE_URL}/move-progress#${code}`;
-  const linkFits = showLink && link.length <= MAX_LINK_LENGTH;
+  const linkFits = !homeScreenApp && link.length <= MAX_LINK_LENGTH;
 
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(code);
       setMessage(
-        `Code copied. Open ${NEW_HOST}/move-progress and paste it there.`,
+        homeScreenApp
+          ? "Code copied. Now follow steps 2 and 3."
+          : `Code copied. Open ${NEW_HOST}/move-progress and paste it there.`,
       );
     } catch {
       setMessage(
@@ -136,12 +126,29 @@ function SendProgress() {
         <strong>{plural(stats.bestStreak, "day")}</strong>.
         {stats.unfinishedQuiz ? " You also have an unfinished quiz." : ""}
       </p>
-      <p>
-        {linkFits
-          ? `Open ${NEW_HOST} with your progress. You can check it there before anything is saved.`
-          : `Copy the code, then paste it at ${NEW_HOST}/move-progress.`}{" "}
-        Nothing is deleted here.
-      </p>
+      {homeScreenApp ? (
+        <>
+          <p>To carry it to a new GeoMaster icon on your home screen:</p>
+          <ol className="mt-4 list-decimal pl-5">
+            <li>Copy the transfer code below.</li>
+            <li>
+              Open {NEW_HOST} in your browser and add it to your home screen.
+            </li>
+            <li>
+              Open the new icon, choose <strong>Move progress</strong> at the
+              bottom, and paste the code.
+            </li>
+          </ol>
+          <p>Nothing is deleted here. Keep this icon until you have checked.</p>
+        </>
+      ) : (
+        <p>
+          {linkFits
+            ? `Open ${NEW_HOST} with your progress. You can check it there before anything is saved.`
+            : `Copy the code, then paste it at ${NEW_HOST}/move-progress.`}{" "}
+          Nothing is deleted here.
+        </p>
+      )}
       <div className={buttonRowClass}>
         {linkFits ? (
           <a href={link} className={primaryClass}>
@@ -183,7 +190,7 @@ function ReceiveProgress() {
     try {
       const transfer = await fromText(input);
 
-      setCurrent(readOwn());
+      setCurrent(readBrowserProgress());
       setIncoming(transfer);
     } catch (problem) {
       setIncoming(null);

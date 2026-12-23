@@ -78,7 +78,7 @@ Built for map people.
 Play GeoMaster free.
 
 **Subtext**
-geo-master-livid.vercel.app
+geomaster.nhihadhassan.ca
 
 **CTA sticker**
 Visit site
@@ -95,7 +95,7 @@ Use this if the layout feels crowded.
 3. `Tap, type, or guess from capitals.`
 4. `Learn facts and country stories.`
 5. `Take on the Whole World quiz.`
-6. `Play free: geo-master-livid.vercel.app`
+6. `Play free: geomaster.nhihadhassan.ca`
 
 ## Canva Paste Notes
 

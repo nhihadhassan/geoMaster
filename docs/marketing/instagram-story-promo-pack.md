@@ -7,7 +7,7 @@ Phase 1 deliverable for Instagram Stories and vertical promo assets.
 - Format: Instagram Story, `1080x1920`.
 - Safe area: keep essential text and CTA inside the center `900x1500`.
 - Brand assets: use `public/brand/geomaster-globe.png` for hero marks and `public/brand/geomaster-icon-192.png` for small lockups.
-- Product URL: `geo-master-livid.vercel.app`.
+- Product URL: `geomaster.nhihadhassan.ca`.
 - Visual language: premium dark atlas, blue globe, Mapbox globe screenshots, glass HUD panels, cyan discovery accents, emerald success accents.
 - Typography: Geist or a close modern sans. Use bold, compact headlines and short supporting copy.
 - Motion if animated: 150 to 300ms UI transitions, slow globe drift, quick map-fill moment. Avoid bouncy or cartoon motion.
@@ -64,11 +64,11 @@ Use these as a 6-frame launch story. Each frame should feel like one clean thoug
 ### Frame 6: CTA
 
 - On-screen headline: `Play GeoMaster free.`
-- Body copy: `geo-master-livid.vercel.app`
+- Body copy: `geomaster.nhihadhassan.ca`
 - Visual direction: clean end card with blue globe icon, app screenshot strip, one emerald CTA button treatment.
 - CTA sticker: `Visit site`
-- Caption: `Play now: geo-master-livid.vercel.app`
-- Design prompt: `Design the final CTA frame for a GeoMaster Instagram story. Use the blue globe icon, a narrow strip of real app screenshots, headline "Play GeoMaster free.", URL "geo-master-livid.vercel.app", and a tasteful emerald CTA button.`
+- Caption: `Play now: geomaster.nhihadhassan.ca`
+- Design prompt: `Design the final CTA frame for a GeoMaster Instagram story. Use the blue globe icon, a narrow strip of real app screenshots, headline "Play GeoMaster free.", URL "geomaster.nhihadhassan.ca", and a tasteful emerald CTA button.`
 
 ## Standalone Story Concepts
 
@@ -128,7 +128,7 @@ Use these as a 6-frame launch story. Each frame should feel like one clean thoug
 
 ## Caption Bank
 
-- `A geography app for people who want the map to matter. Play GeoMaster free: geo-master-livid.vercel.app`
+- `A geography app for people who want the map to matter. Play GeoMaster free: geomaster.nhihadhassan.ca`
 - `Name countries, guess capitals, tap the map, and learn the story behind each place.`
 - `Start with a region. Work up to the whole world.`
 - `No boring flashcards. Just a beautiful map and a better challenge.`

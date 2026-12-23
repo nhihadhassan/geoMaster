@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const SITE_URL = "https://geo-master-livid.vercel.app";
+const SITE_URL = "https://geomaster.nhihadhassan.ca";
 const DESCRIPTION =
   "Master world countries with interactive maps, geography quizzes, and focused practice.";
 const SOCIAL_IMAGE_PATH = "/brand/geomaster-social.png";
